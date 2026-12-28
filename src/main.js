@@ -3,13 +3,21 @@ import { startPageLocale } from './i18n/page.js';
 import { describeError } from './app/errors.js';
 import { t } from './i18n/index.js';
 import { PHOTON_SETTING as photonSetting } from './search/photonSetting.js';
+import {
+  installPhone3dSetup,
+  storedCesiumToken,
+} from './phone3dSetup.js';
+
+const configuredCesiumToken = import.meta.env.CESIUM_ION_TOKEN;
+const cesiumToken = configuredCesiumToken || storedCesiumToken();
+installPhone3dSetup({ configuredToken: configuredCesiumToken });
 
 // The page's language loads before any view renders: its catalog, then the
 // application that renders in it.
 const application = startPageLocale(document).then(() =>
   createStandaloneApplication({
     googleApiKey: import.meta.env.GOOGLE_MAPS_API_KEY,
-    cesiumToken: import.meta.env.CESIUM_ION_TOKEN,
+    cesiumToken,
     geospatial:
       photonSetting === undefined
         ? {}
